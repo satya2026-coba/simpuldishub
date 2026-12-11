@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0b4778">
+  <title>SIMPUL DISHUB | Dinas Perhubungan Kabupaten Klungkung</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <section class="login-screen" id="loginScreen">
+    <div class="login-panel">
+      <div class="login-brand">
+        <img src="https://upload.wikimedia.org/wikipedia/commons/2/22/Lambang_Pemerintah_Kabupaten_Klungkung.png" alt="Lambang Kabupaten Klungkung">
+        <div><b>PEMERINTAH KABUPATEN KLUNGKUNG</b><strong>DINAS PERHUBUNGAN</strong><small>PORTAL DOKUMEN INTERNAL</small></div>
+      </div>
+      <div class="login-title"><span class="login-kicker">SELAMAT DATANG</span><h1>Masuk ke <em>SIMPUL.</em></h1><p>Gunakan akun pegawai yang telah didaftarkan administrator.</p></div>
+      <form id="loginForm">
+        <label>Username<input id="loginUsername" autocomplete="username" required placeholder="Masukkan username"></label>
+        <label>Password<input id="loginPassword" type="password" autocomplete="current-password" required placeholder="Masukkan password"></label>
+        <button class="primary-btn login-submit" id="loginSubmit">Masuk ke portal <span>→</span></button>
+        <div class="login-error" id="loginError" role="alert"></div>
+      </form>
+      <div class="login-bottom">Akses terbatas untuk pegawai berwenang.<br>© 2026 Dinas Perhubungan Kabupaten Klungkung</div>
+    </div>
+    <div class="login-visual"><div class="login-visual-content"><span>PORTAL KOLABORASI DIGITAL</span><h2>Satu akses.<br>Satu simpul.<br><em>Kerja lebih terhubung.</em></h2><p>Pusat dokumen dan informasi Dinas Perhubungan Kabupaten Klungkung.</p></div><div class="login-watermark">SIMPUL DISHUB</div></div>
+  </section>
+  <div class="app-shell" id="appShell" hidden>
+    <aside class="sidebar" id="sidebar">
+      <a class="brand" href="#">
+        <img class="brand-logo" src="https://upload.wikimedia.org/wikipedia/commons/2/22/Lambang_Pemerintah_Kabupaten_Klungkung.png" alt="Logo Pemkab Klungkung">
+        <div><strong>SIMPUL<span>.</span></strong><small>PORTAL INTERNAL DISHUB</small></div>
+      </a>
+      <div class="side-label">MENU UTAMA</div>
+      <nav id="mainNav">
+        <button class="nav-item active" data-category="Semua"><span class="nav-icon">⌂</span> Beranda</button>
+        <button class="nav-item" data-category="Perencanaan & Penganggaran"><span class="nav-icon">▤</span> Perencanaan & Anggaran</button>
+        <button class="nav-item" data-category="Evaluasi Kinerja"><span class="nav-icon">▥</span> Evaluasi Kinerja</button>
+        <button class="nav-item" data-category="Sekretariat"><span class="nav-icon">▦</span> Sekretariat</button>
+        <div class="side-label sub-label">BIDANG TEKNIS</div>
+        <button class="nav-item" data-category="Lalu Lintas"><span class="nav-icon">⇄</span> Lalu Lintas</button>
+        <button class="nav-item" data-category="Angkutan"><span class="nav-icon">▣</span> Angkutan</button>
+        <button class="nav-item" data-category="Prasarana"><span class="nav-icon">⌖</span> Prasarana</button>
+        <button class="nav-item" data-category="Keselamatan"><span class="nav-icon">✳</span> Keselamatan</button>
+        <button class="nav-item" data-category="Regulasi & SOP"><span class="nav-icon">▧</span> Regulasi & SOP</button>
+        <button class="nav-item admin-only" id="navUsers" hidden><span class="nav-icon">♙</span> Manajemen Pengguna</button>
+      </nav>
+      <div class="sidebar-bottom">
+        <div class="help-card"><div class="help-symbol">?</div><strong>Butuh bantuan?</strong><p>Hubungi administrator SIMPUL DISHUB.</p><a href="mailto:admin@dishub.klungkungkab.go.id">Hubungi admin ↗</a></div>
+        <div class="side-foot">© 2026 Dinas Perhubungan<br>Kabupaten Klungkung</div>
+      </div>
+    </aside>
+
+    <main class="main">
+      <header class="topbar">
+        <button class="mobile-menu" id="mobileMenu" aria-label="Buka menu">☰</button>
+        <div class="breadcrumb">Portal Internal <span>/</span> <b id="crumb">Beranda</b></div>
+        <div class="top-actions"><span class="live-dot"></span><span class="online-text">Portal dokumen</span><span class="user-role" id="userRole">Pegawai</span><div class="avatar" id="userAvatar">DH</div><div class="user-menu"><button id="userMenuBtn">▾</button><div class="user-dropdown" id="userDropdown" hidden><b id="userName">Pengguna</b><button type="button" id="changePasswordBtn">Ganti password</button><button type="button" id="manageUsersBtn" hidden>Kelola pengguna</button><button type="button" id="logoutBtn">Keluar</button></div></div></div>
+      </header>
+
+      <section class="content">
+        <section class="hero">
+          <div class="hero-copy">
+            <div class="eyebrow"><span></span> PORTAL DIGITAL DINAS PERHUBUNGAN</div>
+            <h1>Selamat datang di<br><em>SIMPUL DISHUB.</em></h1>
+            <p>Satu ruang, satu akses, untuk pengelolaan dokumen dan informasi Dinas Perhubungan Kabupaten Klungkung yang lebih tertata, cepat, dan terintegrasi.</p>
+            <button class="primary-btn" id="exploreBtn">Jelajahi dokumen <span>→</span></button>
+          </div>
+          <div class="hero-art" aria-hidden="true">
+            <div class="orbit orbit-one"></div><div class="orbit orbit-two"></div>
+            <div class="road road-one"></div><div class="road road-two"></div>
+            <div class="pin pin-one">⌖</div><div class="pin pin-two">↗</div>
+            <div class="art-card"><div class="art-card-top"><span></span><span></span><span></span></div><div class="art-lines"><i></i><i></i><i></i></div><div class="art-chart"><b></b><b></b><b></b><b></b><b></b><b></b></div></div>
+            <div class="art-caption"><b>TERHUBUNG</b><small>Data • Dokumen • Kolaborasi</small></div>
+          </div>
+          <div class="hero-decoration">KLUNGKUNG<br><b>BERGERAK MAJU</b></div>
+        </section>
+
+        <section class="stats-grid">
+          <article class="stat-card"><div class="stat-icon blue">▤</div><div><small>Total Dokumen</small><strong id="totalDocs">8</strong><span>Dokumen tersimpan</span></div></article>
+          <article class="stat-card"><div class="stat-icon orange">▦</div><div><small>Kategori</small><strong>8</strong><span>Ruang pengelolaan</span></div></article>
+          <article class="stat-card"><div class="stat-icon green">↻</div><div><small>Pembaruan</small><strong id="lastUpdate">Hari ini</strong><span>Aktivitas dokumen</span></div></article>
+          <article class="stat-card"><div class="stat-icon violet">⌕</div><div><small>Akses</small><strong>Terpusat</strong><span>Satu portal internal</span></div></article>
+        </section>
+
+        <section class="section-head" id="categoriesSection">
+          <div><div class="eyebrow dark">RUANG KERJA</div><h2>Jelajahi kategori dokumen</h2><p>Pilih bidang untuk melihat dan mengelola dokumen terkait.</p></div>
+        </section>
+        <section class="category-grid" id="categoryGrid">
+          <button class="category-card" data-category="Perencanaan & Penganggaran"><span class="cat-icon c-blue">▤</span><span class="cat-arrow">↗</span><b>Perencanaan &<br>Penganggaran</b><small>Renstra, Renja, RKA, DPA</small></button>
+          <button class="category-card" data-category="Evaluasi Kinerja"><span class="cat-icon c-orange">▥</span><span class="cat-arrow">↗</span><b>Evaluasi Kinerja</b><small>LKjIP, LPPD, laporan kinerja</small></button>
+          <button class="category-card" data-category="Sekretariat"><span class="cat-icon c-green">▦</span><span class="cat-arrow">↗</span><b>Sekretariat</b><small>Administrasi dan tata usaha</small></button>
+          <button class="category-card" data-category="Lalu Lintas"><span class="cat-icon c-violet">⇄</span><span class="cat-arrow">↗</span><b>Lalu Lintas</b><small>Manajemen dan rekayasa lalu lintas</small></button>
+          <button class="category-card" data-category="Angkutan"><span class="cat-icon c-cyan">▣</span><span class="cat-arrow">↗</span><b>Angkutan</b><small>Data dan layanan angkutan</small></button>
+          <button class="category-card" data-category="Prasarana"><span class="cat-icon c-yellow">⌖</span><span class="cat-arrow">↗</span><b>Prasarana</b><small>Terminal, halte, perlengkapan jalan</small></button>
+          <button class="category-card" data-category="Keselamatan"><span class="cat-icon c-red">✳</span><span class="cat-arrow">↗</span><b>Keselamatan</b><small>Program keselamatan jalan</small></button>
+          <button class="category-card" data-category="Regulasi & SOP"><span class="cat-icon c-slate">▧</span><span class="cat-arrow">↗</span><b>Regulasi & SOP</b><small>Peraturan, pedoman, dan SOP</small></button>
+        </section>
+
+        <section class="documents-section" id="documentsSection">
+          <div class="section-head doc-head"><div><div class="eyebrow dark">PUSAT DOKUMEN</div><h2 id="documentHeading">Dokumen terbaru</h2><p id="documentSubheading">Temukan dokumen yang dibutuhkan dengan mudah.</p></div><button class="outline-btn" id="uploadBtn">＋ Unggah dokumen</button></div>
+          <div class="toolbar"><label class="search-box"><span>⌕</span><input id="searchInput" type="search" placeholder="Cari nama dokumen, kategori, atau tahun..."></label><select id="categoryFilter"><option value="Semua">Semua kategori</option></select><select id="yearFilter"><option value="Semua">Semua tahun</option><option>2026</option><option>2025</option><option>2024</option></select></div>
+          <div class="table-wrap"><table><thead><tr><th>NAMA DOKUMEN</th><th>KATEGORI</th><th>BIDANG</th><th>TAHUN</th><th>TANGGAL</th><th>AKSI</th></tr></thead><tbody id="documentRows"></tbody></table><div class="empty-state" id="emptyState" hidden><div>▤</div><b>Dokumen belum ditemukan</b><p>Coba kata kunci atau kategori lainnya.</p></div></div>
+          <div class="table-foot"><span id="resultCount">Menampilkan 8 dokumen</span><span>Data ditampilkan sesuai akses portal.</span></div>
+        </section>
+        <footer><span><b>SIMPUL DISHUB</b> · Dinas Perhubungan Kabupaten Klungkung</span><span>Portal Pengelolaan Dokumen Digital</span></footer>
+      </section>
+    </main>
+  </div>
+
+  
+  <div class="modal-backdrop" id="usersModal" hidden><div class="modal users-modal"><div class="modal-head"><div><div class="eyebrow dark">ADMINISTRATOR</div><h2>Manajemen pengguna</h2><p>Daftarkan pegawai dan tentukan hak aksesnya.</p></div><button class="close-btn" id="closeUsersModal">×</button></div>
+    <form id="userForm"><div class="form-row"><label>Nama pegawai<input id="newFullName" required placeholder="Nama lengkap"></label><label>Username<input id="newUsername" required minlength="4" placeholder="username"></label></div><div class="form-row"><label>Password sementara<input id="newUserPassword" type="password" required minlength="10" placeholder="Minimal 10 karakter"></label><label>Hak akses<select id="newUserRole"><option value="pegawai">Pegawai — lihat & unduh</option><option value="operator">Operator — kelola dokumen bidang</option><option value="admin">Admin — akses penuh</option></select></label></div><label>Bidang<select id="newUserDepartment"><option>Semua Bidang</option><option>Sekretariat</option><option>Bidang Lalu Lintas</option><option>Bidang Angkutan dan Sarana</option><option>Bidang Prasarana</option><option>Bidang Pengembangan dan Keselamatan</option></select></label><div class="modal-actions"><button type="submit" class="primary-btn">Buat akun <span>→</span></button></div></form><div class="user-list" id="userList"></div></div></div>
+  <div class="modal-backdrop" id="tempPasswordModal" hidden><div class="modal"><div class="modal-head"><div><div class="eyebrow dark">RESET PASSWORD</div><h2>Password sementara dibuat</h2><p>Berikan password ini kepada pengguna melalui saluran komunikasi internal yang aman.</p></div><button class="close-btn" id="closeTempPassword">×</button></div><div class="temp-password-box"><code id="tempPasswordValue"></code><button type="button" class="outline-btn" id="copyTempPassword">Salin password</button></div><div class="form-note">Pengguna wajib mengganti password sementara saat login berikutnya. Password ini hanya ditampilkan sekarang.</div></div></div>
+  <div class="modal-backdrop" id="forcePasswordModal" hidden><div class="modal"><div class="modal-head"><div><div class="eyebrow dark">KEAMANAN AKUN</div><h2>Ganti password sementara</h2><p>Untuk melanjutkan, buat password baru minimal 10 karakter.</p></div></div><form id="forcePasswordForm"><label>Password sementara<input id="forceOldPassword" type="password" required autocomplete="current-password"></label><label>Password baru<input id="forceNewPassword" type="password" required minlength="10" autocomplete="new-password"></label><label>Ulangi password baru<input id="forceConfirmPassword" type="password" required minlength="10" autocomplete="new-password"></label><div class="login-error" id="forcePasswordError"></div><div class="modal-actions"><button class="primary-btn" type="submit">Simpan password baru →</button></div></form></div></div>
+  <div class="modal-backdrop" id="uploadModal" hidden>
+    <div class="modal">
+      <div class="modal-head"><div><div class="eyebrow dark">PUSAT DOKUMEN</div><h2>Unggah dokumen</h2><p>Lengkapi informasi dan pilih berkas yang akan disimpan.</p></div><button class="close-btn" id="closeModal">×</button></div>
+      <form id="uploadForm">
+        <label>Nama dokumen<input id="docName" required maxlength="120" placeholder="Contoh: Renja Dinas Perhubungan 2026"></label>
+        <div class="form-row"><label>Kategori<select id="docCategory" required></select></label><label>Tahun<select id="docYear"><option>2026</option><option>2025</option><option>2024</option><option>2023</option></select></label></div>
+        <label id="departmentField" hidden>Bidang / Unit Kerja<select id="docDepartment"><option value="">Pilih bidang</option><option value="Sekretariat">Sekretariat</option><option value="Bidang Lalu Lintas">Bidang Lalu Lintas</option><option value="Bidang Angkutan dan Sarana">Bidang Angkutan dan Sarana</option><option value="Bidang Prasarana">Bidang Prasarana</option><option value="Bidang Pengembangan dan Keselamatan">Bidang Pengembangan dan Keselamatan</option></select><small class="field-help">Wajib diisi khusus untuk kategori Evaluasi Kinerja.</small></label>
+        <label>Keterangan <span class="optional">(opsional)</span><textarea id="docDescription" rows="3" placeholder="Tambahkan ringkasan dokumen..."></textarea></label>
+        <label class="file-drop" for="docFile"><span class="file-symbol">↑</span><b id="fileLabel">Pilih berkas untuk diunggah</b><small>PDF, Word, Excel, atau gambar · Maksimal 10 MB</small><input id="docFile" type="file" required accept=".pdf,.doc,.docx,.xls,.xlsx,.ppt,.pptx,.jpg,.jpeg,.png"></label>
+        <div class="form-note" id="formNote">Mode demo aktif. Hubungkan Google Apps Script untuk menyimpan dokumen secara terpusat.</div>
+        <div class="modal-actions"><button type="button" class="cancel-btn" id="cancelUpload">Batal</button><button class="primary-btn" type="submit" id="submitUpload">Simpan dokumen <span>→</span></button></div>
+      </form>
+    </div>
+  </div>
+
+  <div class="modal-backdrop" id="previewModal" hidden><div class="modal preview-modal"><div class="modal-head"><div><div class="eyebrow dark">PRATINJAU DOKUMEN</div><h2 id="previewTitle">Dokumen</h2></div><div class="preview-actions"><button type="button" class="outline-btn" id="previewDownload">Unduh ↓</button><button type="button" class="close-btn" id="closePreview">×</button></div></div><div id="previewMessage" class="form-note">Memuat dokumen...</div><iframe id="previewFrame" title="Pratinjau dokumen" hidden></iframe></div></div>
+  <div class="toast" id="toast"></div>
+  <script src="app.js"></script>
+</body>
+</html>
